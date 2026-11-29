@@ -24,5 +24,12 @@
     "payments",
     "wallet",
     "mcp"
-  ]
+  ],
+  "network": {
+    "hosts": [
+      "api.steyble.com",
+      "registry.npmjs.org",
+      "steyble.com"
+    ]
+  }
 }

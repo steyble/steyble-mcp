@@ -36,6 +36,13 @@ claude mcp add steyble-developer -- npx -y @steyble/mcp-developer@0.2
 Or as a plugin with the skill: in Claude Code run `/plugin marketplace add steyble/steyble-mcp`, then
 `/plugin install steyble@steyble`.
 
+**Gemini CLI**: `gemini extensions install https://github.com/steyble/steyble-mcp` (asks for the key; Enter skips it).
+
+**Docker**: `docker build -t steyble-mcp https://github.com/steyble/steyble-mcp.git`, then run it as an stdio server with
+`docker run -i --rm -e STEYBLE_API_KEY steyble-mcp`.
+
+**Cline**: install from the MCP Marketplace, or follow [llms-install.md](llms-install.md).
+
 **Claude Desktop, Windsurf, Cline, any MCP client** (`mcpServers` in its config file):
 
 ```json

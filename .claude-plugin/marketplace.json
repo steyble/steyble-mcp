@@ -4,11 +4,35 @@
     "name": "Steyble",
     "email": "support@steyble.com"
   },
+  "description": "Steyble: read-only crypto data, quotes and unsigned transactions for AI agents, through one API key.",
   "plugins": [
     {
       "name": "steyble",
       "source": "./",
-      "description": "Live crypto data and quotes for AI agents: swaps, bridges, Polymarket, Hyperliquid, staking and yield, ramps, wallet data and stablecoin payments, 21 services behind one Steyble API key, with self-serve sandbox and live keys. Read-only; transactions come back unsigned."
+      "version": "2.0.0",
+      "description": "Live crypto data and quotes for AI agents: swaps, bridges, Polymarket, Hyperliquid, staking and yield, ramps, wallet data and stablecoin payments, 21 services behind one Steyble API key, with self-serve sandbox and live keys. Read-only; transactions come back unsigned.",
+      "author": {
+        "name": "Steyble",
+        "email": "support@steyble.com"
+      },
+      "homepage": "https://steyble.com/developers/docs",
+      "license": "MIT",
+      "keywords": [
+        "crypto",
+        "defi",
+        "web3",
+        "swap",
+        "bridge",
+        "polymarket",
+        "prediction-markets",
+        "hyperliquid",
+        "staking",
+        "yield",
+        "onramp",
+        "payments",
+        "wallet",
+        "mcp"
+      ]
     }
   ]
 }
