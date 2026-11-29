@@ -1,8 +1,5 @@
 # Steyble MCP: crypto infrastructure for AI agents
 
-> The npm packages are being published. Until they are on npm, the `npx` lines below do not resolve: build
-> from source (`npm ci && npm run build`, then `node dist/servers/platform/server.js`).
-
 [Steyble](https://steyble.com) puts 21 crypto services behind one API key, and these
 [Model Context Protocol](https://modelcontextprotocol.io) servers hand them to any agent: token swaps (1inch),
 bridges (LI.FI, Changelly), Polymarket prediction markets, Hyperliquid perps, spot, staking and vaults, Lido, Aave,
