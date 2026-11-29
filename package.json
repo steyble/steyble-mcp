@@ -1,0 +1,46 @@
+{
+  "name": "steyble-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Steyble MCP servers: the Steyble crypto API for AI agents (Platform API, Developer, Public)",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "secret-scan": "node scripts/secret-scan.mjs",
+    "branded-url-gate": "node scripts/branded-url-gate.mjs shared security servers publish skills rules",
+    "verify": "npm run build && npm run secret-scan && npm run branded-url-gate && npm test",
+    "pack:platform": "node scripts/pack-publish.mjs platform",
+    "pack:developer": "node scripts/pack-publish.mjs developer",
+    "pack:public": "node scripts/pack-publish.mjs public",
+    "start:platform": "node dist/servers/platform/server.js",
+    "start:developer": "node dist/servers/developer/server.js",
+    "start:public": "node dist/servers/public/server.js"
+  },
+  "keywords": [
+    "steyble",
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "fintech",
+    "web3"
+  ],
+  "author": "Steyble <support@steyble.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/steyble/steyble-mcp"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "tsx": "^4.19.0",
+    "@types/node": "^22.0.0"
+  }
+}

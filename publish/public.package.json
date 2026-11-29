@@ -1,0 +1,43 @@
+{
+  "name": "@steyble/mcp-public",
+  "version": "0.2.0",
+  "mcpName": "com.steyble/mcp-public",
+  "description": "Steyble Public MCP: what Steyble offers, pricing and FAQ, Web3 and custody education, testnet and wallet examples, webhook payload checks. No key, no internal data.",
+  "type": "module",
+  "bin": {
+    "steyble-mcp-public": "dist/servers/public/server.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "steyble",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "web3",
+    "education",
+    "faq",
+    "crypto",
+    "ai-agent"
+  ],
+  "author": "Steyble <support@steyble.com>",
+  "license": "MIT",
+  "homepage": "https://steyble.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/steyble/steyble-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/steyble/steyble-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.24.0"
+  }
+}

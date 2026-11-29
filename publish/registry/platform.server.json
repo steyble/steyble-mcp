@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.steyble/mcp-server",
+  "title": "Steyble Global API",
+  "description": "Crypto APIs as agent tools: swaps, bridges, Polymarket, Hyperliquid, staking, ramps, wallet data.",
+  "version": "2.0.0",
+  "websiteUrl": "https://steyble.com/developers/docs",
+  "repository": {
+    "url": "https://github.com/steyble/steyble-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://steyble.com/favicon-192x192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@steyble/mcp-server",
+      "version": "2.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "STEYBLE_API_KEY",
+          "description": "Steyble API key (b2b_test_ sandbox or b2b_live_). Without it only the discovery tools work; sign up at https://steyble.com/developers/signup for both keys.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "STEYBLE_MCP_TOOLSETS",
+          "description": "Comma-separated toolsets to start with: core (default), all, or names such as swap,bridge,predict,perps,earn,tx.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "default": "core"
+        }
+      ]
+    }
+  ]
+}

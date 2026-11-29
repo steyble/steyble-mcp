@@ -1,0 +1,22 @@
+---
+description: Writing code that calls the Steyble API (api.steyble.com) for swaps, bridges, prediction markets, perps, staking, ramps, wallet data or crypto payments
+alwaysApply: false
+---
+
+When code calls the Steyble API (`https://api.steyble.com/v1/{service}/{action}`):
+
+- Send the key as `x-api-key` from a server-side environment variable (`STEYBLE_API_KEY`). Never ship it to a
+  browser or app bundle.
+- Amounts for swap, bridge and Lido staking are integer strings in the token's smallest unit, and tokens are 0x
+  addresses. Changelly `exchange-*` and Yield.xyz take human amounts; perps and Hyperliquid spot `size` is USD
+  notional.
+- Build actions return unsigned transactions. The user's wallet signs and sends them; do not add server-side
+  signing.
+- Read `_platform.fee` from every answer to show the user what a call costs; do not hardcode fee rates.
+- Handle `{ error, code }` by status and code: 400 input, 401 key, 403 service not enabled (`FORBIDDEN_SERVICE`,
+  `KEY_MISCONFIGURED`, `FEATURE_DISABLED`), 410 retired, 429 back off on `Retry-After` (package limits such as
+  `MONTHLY_REQUEST_LIMIT_EXCEEDED` also carry an `upgrade` link), 451 region.
+- Verify webhooks with HMAC-SHA256 over the raw body (`X-Webhook-Signature: sha256=…`) before parsing, and dedupe on
+  `X-Webhook-Event-Id`.
+- Use a `b2b_test_` sandbox key in tests and CI: fixture answers, nothing charged. Both keys are self-serve at
+  https://steyble.com/developers/signup.

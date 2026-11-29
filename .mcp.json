@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "steyble": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@steyble/mcp-server@2"
+      ],
+      "env": {
+        "STEYBLE_API_KEY": "${STEYBLE_API_KEY:-}"
+      }
+    },
+    "steyble-developer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@steyble/mcp-developer@0.2"
+      ]
+    }
+  }
+}

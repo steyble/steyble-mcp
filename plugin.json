@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "steyble",
+  "version": "2.0.0",
+  "description": "Live crypto data and quotes for AI agents: swaps, bridges, Polymarket, Hyperliquid, staking and yield, ramps, wallet data and stablecoin payments, 21 services behind one Steyble API key, with self-serve sandbox and live keys. Read-only; transactions come back unsigned.",
+  "author": {
+    "name": "Steyble",
+    "email": "support@steyble.com",
+    "url": "https://steyble.com"
+  },
+  "homepage": "https://steyble.com/developers/docs",
+  "repository": "https://github.com/steyble/steyble-mcp",
+  "license": "MIT",
+  "keywords": [
+    "crypto",
+    "defi",
+    "web3",
+    "swap",
+    "bridge",
+    "polymarket",
+    "prediction-markets",
+    "hyperliquid",
+    "staking",
+    "yield",
+    "onramp",
+    "payments",
+    "wallet",
+    "mcp"
+  ]
+}

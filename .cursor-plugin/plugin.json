@@ -1,0 +1,58 @@
+{
+  "name": "steyble",
+  "version": "2.0.0",
+  "description": "Live crypto data and quotes for AI agents: swaps, bridges, Polymarket, Hyperliquid, staking and yield, ramps, wallet data and stablecoin payments, 21 services behind one Steyble API key, with self-serve sandbox and live keys. Read-only; transactions come back unsigned.",
+  "author": {
+    "name": "Steyble",
+    "email": "support@steyble.com"
+  },
+  "homepage": "https://steyble.com/developers/docs",
+  "repository": "https://github.com/steyble/steyble-mcp",
+  "license": "MIT",
+  "keywords": [
+    "crypto",
+    "defi",
+    "web3",
+    "swap",
+    "bridge",
+    "polymarket",
+    "prediction-markets",
+    "hyperliquid",
+    "staking",
+    "yield",
+    "onramp",
+    "payments",
+    "wallet",
+    "mcp"
+  ],
+  "logo": "assets/logo.png",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "STEYBLE_API_KEY": {
+        "type": "string",
+        "title": "Steyble API key",
+        "description": "b2b_test_… (sandbox, free) or b2b_live_…, both issued at https://steyble.com/developers/signup. Optional: without it the discovery tools still work."
+      }
+    }
+  },
+  "mcpServers": {
+    "steyble": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@steyble/mcp-server@2"
+      ],
+      "env": {
+        "STEYBLE_API_KEY": "${STEYBLE_API_KEY}"
+      }
+    },
+    "steyble-developer": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@steyble/mcp-developer@0.2"
+      ]
+    }
+  }
+}

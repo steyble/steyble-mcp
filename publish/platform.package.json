@@ -1,0 +1,56 @@
+{
+  "name": "@steyble/mcp-server",
+  "version": "2.0.0",
+  "mcpName": "com.steyble/mcp-server",
+  "description": "Steyble Global API as MCP tools for AI agents: swap, bridge, prediction markets, perps, staking and yield, on/off-ramp quotes, wallet and portfolio data, Hyperliquid, Solana, Cardano, gift cards, crypto payments. Read-only; transactions come back unsigned.",
+  "type": "module",
+  "bin": {
+    "steyble-mcp": "dist/servers/platform/server.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "steyble",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agent",
+    "defi",
+    "crypto",
+    "web3",
+    "swap",
+    "bridge",
+    "polymarket",
+    "prediction-markets",
+    "hyperliquid",
+    "perps",
+    "staking",
+    "yield",
+    "onramp",
+    "stablecoin-payments",
+    "1inch",
+    "lifi",
+    "solana",
+    "cardano"
+  ],
+  "author": "Steyble <support@steyble.com>",
+  "license": "MIT",
+  "homepage": "https://steyble.com/developers/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/steyble/steyble-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/steyble/steyble-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.24.0"
+  }
+}

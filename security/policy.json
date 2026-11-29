@@ -1,0 +1,35 @@
+{
+  "description": "Declarative authorization policy for Steyble MCP servers. identity -> allowed audiences/environments. Deny-by-default.",
+  "default": {
+    "allowedAudiences": ["public"],
+    "allowedEnvironments": ["dev", "staging", "prod"],
+    "maxSensitivity": "low"
+  },
+  "identities": {
+    "anonymous": {
+      "allowedAudiences": ["public"],
+      "allowedEnvironments": ["dev", "staging", "prod"],
+      "maxSensitivity": "low"
+    },
+    "platform-client": {
+      "allowedAudiences": ["public", "client"],
+      "allowedEnvironments": ["dev", "staging", "prod"],
+      "maxSensitivity": "medium"
+    },
+    "local-dev": {
+      "allowedAudiences": ["public", "internal", "client"],
+      "allowedEnvironments": ["dev"],
+      "maxSensitivity": "high"
+    },
+    "internal-engineer": {
+      "allowedAudiences": ["public", "internal"],
+      "allowedEnvironments": ["dev", "staging"],
+      "maxSensitivity": "high"
+    },
+    "security-reviewer": {
+      "allowedAudiences": ["public", "internal", "admin"],
+      "allowedEnvironments": ["dev", "staging", "prod"],
+      "maxSensitivity": "critical"
+    }
+  }
+}

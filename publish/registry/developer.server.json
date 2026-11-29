@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.steyble/mcp-developer",
+  "title": "Steyble Developer",
+  "description": "Working curl/TS/Python examples, request validation and webhook code for the Steyble crypto API.",
+  "version": "0.2.0",
+  "websiteUrl": "https://steyble.com/developers/docs",
+  "repository": {
+    "url": "https://github.com/steyble/steyble-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://steyble.com/favicon-192x192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@steyble/mcp-developer",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

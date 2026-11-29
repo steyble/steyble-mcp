@@ -1,0 +1,14 @@
+{
+  "name": "steyble",
+  "owner": {
+    "name": "Steyble",
+    "email": "support@steyble.com"
+  },
+  "plugins": [
+    {
+      "name": "steyble",
+      "source": "./",
+      "description": "Live crypto data and quotes for AI agents: swaps, bridges, Polymarket, Hyperliquid, staking and yield, ramps, wallet data and stablecoin payments, 21 services behind one Steyble API key, with self-serve sandbox and live keys. Read-only; transactions come back unsigned."
+    }
+  ]
+}
