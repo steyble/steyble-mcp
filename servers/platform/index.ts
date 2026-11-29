@@ -28,6 +28,9 @@ import { registerPlatformPrompts } from './prompts.js';
 export const SERVER_NAME = '@steyble/mcp-server';
 export const SERVER_VERSION = '2.0.0';
 
+/** API-base warnings already printed, so a process that builds several servers says each once. */
+const warnedApiBase = new Set<string>();
+
 export const INSTRUCTIONS = `Steyble is one API for crypto products: swaps, bridges, Polymarket prediction markets, Hyperliquid perps, staking and yield, buying and selling crypto for fiat, wallet balances and portfolios (${API_BASE_URL}, header x-api-key).
 - Start with steyble_api_catalog to see every service, which tools are on, and how to switch more on with steyble_enable_toolsets.
 - Amounts: swap, bridge and Lido take integers in the token's smallest unit (wei); exchange, off-ramp and Yield.xyz take human amounts; perps size is USD. Each tool says which.
@@ -62,6 +65,10 @@ export function createServer(
   const audit = new AuditLogger(SERVER_NAME, config.auditSink);
 
   const platformConfig = loadPlatformConfig();
+  if (platformConfig.apiBaseWarning && !warnedApiBase.has(platformConfig.apiBaseWarning)) {
+    warnedApiBase.add(platformConfig.apiBaseWarning);
+    process.stderr.write(`[${SERVER_NAME}] ${platformConfig.apiBaseWarning}\n`);
+  }
   const apiKey = opts.apiKey ?? platformConfig.apiKey;
   if (!apiKey && !opts.fetchImpl) {
     process.stderr.write(`[${SERVER_NAME}] STEYBLE_API_KEY is not set: only steyble_api_status and steyble_api_catalog work. ${AUTH.howToGet}\n`);

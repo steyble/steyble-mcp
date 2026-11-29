@@ -89,7 +89,11 @@ The Platform server starts with 25 core tools so it fits next to your other serv
 - **Defense in depth.** Every tool runs through one `defineTool` pipeline: classification, permission policy,
   rate limit, input validation (zod), output sanitization (secret patterns scrubbed), and an audit record that
   holds a SHA-256 hash of the arguments, never the arguments.
-- **Your key goes to the Steyble API only**, over HTTPS to `api.steyble.com`. CI scans every build for secrets.
+- **Your key goes to the Steyble API only**, over HTTPS to `api.steyble.com`. Another `STEYBLE_API_BASE` is ignored
+  unless `STEYBLE_ALLOW_CUSTOM_API_BASE=1` is also set, and then the server names the host at start-up. CI scans
+  every build for secrets.
+- **HTTP is local by default.** `--http` binds to `127.0.0.1`; on any other address
+  (`STEYBLE_MCP_HTTP_HOST`) the server will not start without `STEYBLE_MCP_HTTP_TOKEN`, checked in constant time.
 
 ## Develop
 

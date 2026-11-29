@@ -12,6 +12,7 @@ import { EXAMPLE_ARGS, W, NATIVE, USDC_ETH, COND, YIELD_ID, SOL_WALLET, CARD_NFT
 import { gatewayDir, inMonorepo, repoRoot } from './gateway.js';
 
 process.env.STEYBLE_API_BASE = 'https://api.test/v1';
+process.env.STEYBLE_ALLOW_CUSTOM_API_BASE = '1';
 process.env.STEYBLE_MCP_AUDIT_SINK = 'file:/tmp/steyble-mcp-platform-test-audit.jsonl';
 
 const fnRoot = gatewayDir ?? '';

@@ -101,18 +101,27 @@ are listed in `steyble_api_catalog` under `actionsNotExposed`, each with its rea
 |---|---|---|
 | `STEYBLE_API_KEY` | no | `b2b_test_…` or `b2b_live_…`, an access key (never a service or admin key). Without it only discovery works. |
 | `STEYBLE_MCP_TOOLSETS` | no | Toolsets at start-up: `core` (default), `all`, or names. |
-| `STEYBLE_API_BASE` | no | API root, default `https://api.steyble.com/v1`. |
+| `STEYBLE_API_BASE` | no | API root, default `https://api.steyble.com/v1`. Only `https://api.steyble.com` is accepted; any other value is ignored with a warning unless `STEYBLE_ALLOW_CUSTOM_API_BASE=1`. |
+| `STEYBLE_ALLOW_CUSTOM_API_BASE` | no | `1` lets `STEYBLE_API_BASE` name another host (for a local or test gateway). Your key is then sent there, and a warning at start-up names the host. Plain `http` is accepted only to a loopback host. |
 | `STEYBLE_MCP_ENV` | no | `dev` (default) / `staging` / `prod`, for classification and audit. |
 | `STEYBLE_MCP_IDENTITY` | no | Audit identity, default `platform-client`. |
 | `PORT` | no | HTTP port for `--http` (default 3100). |
+| `STEYBLE_MCP_HTTP_HOST` | no | Address `--http` binds to, default `127.0.0.1`. Any address other than `127.0.0.1`, `::1` or `localhost` needs `STEYBLE_MCP_HTTP_TOKEN`, or the server refuses to start. |
+| `STEYBLE_MCP_HTTP_TOKEN` | no | Bearer token required on `/mcp` (`Authorization: Bearer <token>`). Required off loopback. |
+| `STEYBLE_MCP_HTTP_ORIGINS` | no | Comma-separated browser Origins allowed on `/mcp`. Empty: only loopback (or the bound address) in the `Host` header. |
 
 ### From source
 
 ```bash
 cd mcp && npm install && npm run build
 STEYBLE_API_KEY=b2b_test_... node dist/servers/platform/server.js          # stdio
-STEYBLE_API_KEY=b2b_test_... node dist/servers/platform/server.js --http   # Streamable HTTP on :3100
+STEYBLE_API_KEY=b2b_test_... node dist/servers/platform/server.js --http   # Streamable HTTP on 127.0.0.1:3100
 ```
+
+`--http` listens on `127.0.0.1` only. To serve other machines, set `STEYBLE_MCP_HTTP_HOST` (for example `0.0.0.0`)
+and `STEYBLE_MCP_HTTP_TOKEN`; without the token the server refuses to start, because every caller of `/mcp` uses
+your API key. The token is compared in constant time. The `Host` and `Origin` checks stay on as a second layer, but
+both headers come from the client, so the token is what protects an exposed server.
 
 The HTTP transport is stateless and shares one server between callers, so `steyble_enable_toolsets` changes the
 tool list for every caller. On HTTP, choose toolsets with `STEYBLE_MCP_TOOLSETS` instead.
@@ -132,8 +141,11 @@ tool list for every caller. On HTTP, choose toolsets with `STEYBLE_MCP_TOOLSETS`
 
 - **Read-only by design.** No tool signs, broadcasts or executes a transaction. `_tx` tools return unsigned
   payloads for the user or their wallet to review and sign.
-- **Your key stays local.** It goes only to `api.steyble.com` (`x-api-key`) and is never logged; tool output passes
-  a secret-scrubbing sanitizer before it reaches the model.
+- **Your key stays local.** It goes only to `api.steyble.com` over HTTPS (`x-api-key`) and is never logged; another
+  host in `STEYBLE_API_BASE` is ignored unless you also set `STEYBLE_ALLOW_CUSTOM_API_BASE=1`, and then the server
+  says at start-up where the key goes. Tool output passes a secret-scrubbing sanitizer before it reaches the model.
+- **HTTP is local by default.** `--http` binds to `127.0.0.1` and will not start on another address without a bearer
+  token.
 - **Least privilege.** Use an API access key (`b2b_test_` / `b2b_live_`), never an admin or service key.
 - **Rate-limited and audited.** Every call is classified, rate-limited, and recorded with a hash of its arguments,
   never the arguments.

@@ -3,6 +3,8 @@
  * The environment defaults to `dev`; anything else must be set explicitly with STEYBLE_MCP_ENV.
  */
 
+import { DEFAULT_HTTP_HOST } from './httpGuard.js';
+
 export type McpEnv = 'dev' | 'staging' | 'prod';
 
 export interface McpConfig {
@@ -12,9 +14,11 @@ export interface McpConfig {
   docsRoot: string;
   backlogFile: string;
   httpPort: number;
+  /** Address the HTTP transport binds to. Default 127.0.0.1; any non-loopback address requires httpAuthToken. */
+  httpHost: string;
   /** Allowlisted Origins for HTTP transport. Empty = same-origin/no-origin only. */
   httpAllowedOrigins: string[];
-  /** Optional bearer token required on the HTTP /mcp endpoint. Empty = no auth (localhost only). */
+  /** Bearer token required on the HTTP /mcp endpoint. Empty = no auth, allowed only on a loopback bind. */
   httpAuthToken: string;
 }
 
@@ -32,6 +36,7 @@ export function loadConfig(repoRoot: string): McpConfig {
     /** Empty unless STEYBLE_MCP_BACKLOG_FILE is set; a server that writes a backlog supplies its own default. */
     backlogFile: process.env.STEYBLE_MCP_BACKLOG_FILE || '',
     httpPort: parseInt(process.env.PORT || '3100', 10),
+    httpHost: process.env.STEYBLE_MCP_HTTP_HOST?.trim() || DEFAULT_HTTP_HOST,
     httpAllowedOrigins: (process.env.STEYBLE_MCP_HTTP_ORIGINS || '')
       .split(',')
       .map((o) => o.trim())

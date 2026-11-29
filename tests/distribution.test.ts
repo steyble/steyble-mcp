@@ -32,7 +32,9 @@ test('distribution: the registry declares exactly the environment the Platform s
   const server = JSON.parse(read('publish/registry/platform.server.json'));
   const declared = server.packages[0].environmentVariables.map((e: { name: string }) => e.name).sort();
   const config = read('servers/platform/config.ts');
-  const read_ = [...config.matchAll(/process\.env\.([A-Z_]+)/g)].map((m) => m[1]).filter((n) => n !== 'STEYBLE_API_BASE');
+  // The API-base override and its opt-in flag are for local development against another gateway, not install configs.
+  const overrides = new Set(['STEYBLE_API_BASE', 'STEYBLE_ALLOW_CUSTOM_API_BASE']);
+  const read_ = [...config.matchAll(/process\.env\.([A-Z_]+)/g)].map((m) => m[1]).filter((n) => !overrides.has(n));
   assert.deepEqual(declared, [...new Set(read_)].sort());
   const key = server.packages[0].environmentVariables.find((e: { name: string }) => e.name === 'STEYBLE_API_KEY');
   assert.equal(key.isSecret, true);
